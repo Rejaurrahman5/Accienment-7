@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, CalendarDays } from 'lucide-react';
+export default function FriendCard({friend}){return <Link to={`/friends/${friend.id}`} className="friend-card"><div className="friend-card-top"><img src={friend.picture} alt={friend.name}/><span className={`status status-${friend.status.replace(' ','-')}`}>{friend.status}</span></div><div className="friend-card-title"><h3>{friend.name}</h3><ArrowUpRight size={18}/></div><p className="muted"><CalendarDays size={15}/> Last contact {friend.days_since_contact} days ago</p><div className="tags">{friend.tags.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div></Link>}
