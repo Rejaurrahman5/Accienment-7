@@ -1,0 +1,13 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { FriendsProvider } from './context/FriendsContext';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import FriendDetails from './pages/FriendDetails';
+import Timeline from './pages/Timeline';
+import Stats from './pages/Stats';
+import NotFound from './pages/NotFound';
+import './style.css';
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><FriendsProvider><Toaster position="top-right"/><Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="friends/:friendId" element={<FriendDetails/>}/><Route path="timeline" element={<Timeline/>}/><Route path="stats" element={<Stats/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></FriendsProvider></BrowserRouter></React.StrictMode>);
