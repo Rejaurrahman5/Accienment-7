@@ -1,37 +1,51 @@
 # Kinship — Friendship Manager
 
-A responsive friendship management dashboard that helps you remember to stay in touch. Browse your friends, view individual profiles, log calls/texts/video check-ins, review your interaction timeline, and see a simple analytics chart.
+A responsive friendship-management dashboard built with **Next.js App Router**, React, Tailwind CSS and DaisyUI. Keep track of friends, set relationship goals, log check-ins and review your connection history.
 
 ## Technologies
-- React + Vite
-- React Router DOM
-- Context API and React Hooks
-- Recharts
-- Tailwind is not required; responsive styling is implemented with custom CSS
+- Next.js (App Router) and React
+- Tailwind CSS v4 + DaisyUI
+- Recharts for friendship analytics
 - Lucide React icons
-- React Hot Toast
+- React Hot Toast notifications
 - Browser localStorage for timeline persistence
 
-## Key features
-1. Responsive home dashboard with friend cards, status labels, summary metrics, and loading skeletons.
-2. Friend detail pages with profile information, editable contact goal UI, and Call / Text / Video check-ins with toast notifications.
-3. Filterable, searchable, sortable timeline and Recharts friendship analytics.
+## Features
+1. Responsive dashboard with friend cards, contact summaries and loading skeletons.
+2. Dynamic friend profiles with relationship goals and Call / Text / Video check-ins.
+3. Filterable, searchable and sortable timeline plus Recharts interaction analytics.
 
-## Run locally
+## Getting started
+
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (usually http://localhost:5173).
+
+Open http://localhost:3000.
 
 ## Production build
+
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-## Customize friend data
-Edit `src/data/friends.json`. Each friend needs a unique numeric `id`, `name`, `picture`, `email`, `days_since_contact`, `status`, `tags`, `bio`, `goal`, and `next_due_date`. Valid statuses: `overdue`, `almost due`, `on-track`.
+## Routes
+- `/` — Home dashboard
+- `/friends/[friendId]` — Friend details
+- `/timeline` — Interaction history
+- `/stats` — Friendship analytics
+- Unknown routes — Custom 404 page
 
-## Deployment
-Deploy the project as a Vite static site (for example, Netlify or Vercel) using `npm run build` and output directory `dist`. For Netlify, add a `_redirects` file in `public/` containing `/* /index.html 200` so direct refreshes of nested routes work. For Vercel, configure SPA rewrites to `/index.html`.
+Friend profiles are stored in `src/data/friends.json`. Timeline events are saved in browser localStorage.
+
+## Suggested Git commit sequence
+1. `chore: initialize Next.js app router project`
+2. `feat: add DaisyUI and Tailwind styling`
+3. `feat: add friend profile JSON data`
+4. `feat: build responsive dashboard and friend cards`
+5. `feat: add dynamic friend detail pages`
+6. `feat: implement quick check-in timeline events`
+7. `feat: add timeline filters and friendship analytics`
+8. `docs: add project setup and deployment guide`
